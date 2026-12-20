@@ -11,5 +11,11 @@ fn main() {
     let bad = inference_webnn::compute(9, a[..], b[..]);
     assert(!bad.ok && bad.rc == 1);
     assert(inference_webnn::webnn_diagnostic(bad.rc) == "unsupported WebNN operator");
+
+    let b_short = [1.0];
+    let b2 = inference_webnn::compute(0, a[..], b_short[..]);
+    assert(!b2.ok && b2.rc == 2);
+    assert(inference_webnn::webnn_diagnostic(0) == "ok");
+    assert(inference_webnn::webnn_diagnostic(2) == "invalid or mismatched operand tensor lengths");
     print("E2E OK");
 }
