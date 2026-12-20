@@ -1,6 +1,6 @@
 # k-inference-webnn
 
-K1732 · 浏览器推理接口 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1732 · 浏览器推理接口 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 WebNN 风格张量逐元素与裁剪算子执行器（ADD / MUL / RELU / CLAMP），校验算子白名单与输入长度一致。
 
@@ -11,7 +11,7 @@ WebNN 风格张量逐元素与裁剪算子执行器（ADD / MUL / RELU / CLAMP�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import inference_webnn;`：
 
 ```sh
-k add kense-labs/k-inference-webnn --version "^0.1.0"
+k add kense-labs/k-inference-webnn --version "^0.1.1"
 k lock
 k audit
 ```
