@@ -1,4 +1,4 @@
-namespace core;
+namespace inference_webnn_core;
 
 import std;
 

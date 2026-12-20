@@ -1,7 +1,7 @@
 namespace inference_webnn;
 
 import std;
-import .internal.core;
+import .internal.inference_webnn_core;
 
 struct WebnnOut {
     ok:  bool    = false,
@@ -28,7 +28,7 @@ fn compute(op: i64, a: const f64[:], b: const f64[:]) -> WebnnOut {
     var out = WebnnOut { ok: true, rc: 0, len: n, .. };
     for i in 0..n {
         let bv = if op <= 1 { b[i] } else { 0.0 };
-        out.out[i] = core::webnn_elem(op, a[i], bv);
+        out.out[i] = inference_webnn_core::webnn_elem(op, a[i], bv);
     }
     return out;
 }
