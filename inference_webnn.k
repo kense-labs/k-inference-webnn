@@ -10,14 +10,14 @@ struct WebnnOut {
     out: f64[16] = [0.0; 16],
 }
 
-fn webnn_diagnostic(rc: i64) -> const u8[:] {
+inline fn webnn_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "unsupported WebNN operator"; }
     return "invalid or mismatched operand tensor lengths";
 }
 
 // op: 0=add, 1=mul, 2=relu(a), 3=clamp(a, -1, 1)
-fn compute(op: i64, a: const f64[:], b: const f64[:]) -> WebnnOut {
+inline fn compute(op: i64, a: const f64[:], b: const f64[:]) -> WebnnOut {
     if op < 0 || op > 3 {
         return WebnnOut { ok: false, rc: 1, .. };
     }
